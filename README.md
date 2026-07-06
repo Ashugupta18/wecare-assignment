@@ -1,17 +1,107 @@
-# wecare
+# WeCare – Real-Time Healthcare Coordination App
 
-A new Flutter project.
+A Flutter application demonstrating real-time coordination between **Doctor**, **Patient**, and **Nurse** using Firebase Firestore, Google Maps, and GetX.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+### Doctor
+- View today's appointments
+- View appointment details
+- Update appointment status
+- Assign nurse to patient
+- Real-time status updates
 
-A few resources to get you started if this is your first Flutter project:
+### Patient
+- View upcoming appointment
+- Live appointment status updates
+- Track assigned nurse on Google Maps
+- Automatic appointment completion screen
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### Nurse
+- Start/Stop visit
+- Live GPS location tracking
+- Real-time location updates to Firebase
+- Visit completion flow
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## Tech Stack
+
+- Flutter
+- GetX
+- Firebase Cloud Firestore
+- Google Maps Flutter
+- Geolocator
+- Dart
+
+---
+
+## Project Structure
+
+```
+lib/
+ ├── core/
+ ├── features/
+ │   ├── auth/
+ │   ├── doctor/
+ │   ├── patient/
+ │   └── nurse/
+ ├── models/
+ ├── routes/
+ └── main.dart
+```
+
+---
+
+## Real-Time Features
+
+- Doctor updates appointment status in real time.
+- Patient receives status updates automatically.
+- Nurse location is synced with Firestore.
+- Patient tracks the nurse live on Google Maps.
+
+---
+
+## Screenshots
+
+Screenshots are available in the submission PDF.
+
+---
+
+## Setup
+
+1. Clone the repository
+
+```bash
+git clone https://github.com/Ashugupta18/wecare-assignment.git
+```
+
+2. Install packages
+
+```bash
+flutter pub get
+```
+
+3. Configure Firebase
+
+- Add your own `google-services.json`
+- Configure your Firebase project
+
+4. Configure Google Maps
+
+- Add your own Google Maps API Key
+
+5. Run the project
+
+```bash
+flutter run
+```
+
+---
+
+## Author
+
+**Ashutosh Gupta**
+
+GitHub:
+https://github.com/Ashugupta18
