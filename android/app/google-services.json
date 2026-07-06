@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "678548737387",
+    "project_id": "wecare-assignment",
+    "storage_bucket": "wecare-assignment.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:678548737387:android:585d21b558f83ad111902e",
+        "android_client_info": {
+          "package_name": "com.example.wecare"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA5xJH4QNXkrohvBH1MWhEVApIq1R7ha_w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
