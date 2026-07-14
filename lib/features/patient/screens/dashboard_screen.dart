@@ -152,8 +152,8 @@ class PatientDashboard extends GetView<PatientController> {
 
               const SizedBox(height: 18),
 
-              Row(
-                children: const [
+              const Row(
+                children: [
                   Icon(Icons.location_on, color: Colors.red),
                   SizedBox(width: 8),
                   Text(
@@ -165,25 +165,61 @@ class PatientDashboard extends GetView<PatientController> {
 
               const SizedBox(height: 12),
 
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
-                  child: GoogleMap(
-                    initialCameraPosition: CameraPosition(
-                      target: controller.nursePosition.value,
-                      zoom: 16,
-                    ),
-                    markers: {
-                      Marker(
-                        markerId: const MarkerId("nurse"),
-                        position: controller.nursePosition.value,
-                        infoWindow: const InfoWindow(title: "Assigned Nurse"),
+              const SizedBox(height: 12),
+
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.blue.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Obx(
+                  () => Row(
+                    children: [
+                      const Icon(Icons.access_time, color: Colors.blue),
+                      const SizedBox(width: 8),
+                      Text(
+                        controller.lastUpdated.isEmpty
+                            ? "Waiting for nurse location..."
+                            : "Last updated: ${controller.lastUpdated.value}",
+                        style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
-                    },
-                    myLocationButtonEnabled: false,
-                    onMapCreated: (mapController) {
-                      controller.mapController = mapController;
-                    },
+                    ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              Expanded(
+                child: Obx(
+                  () => ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: GoogleMap(
+                      initialCameraPosition: CameraPosition(
+                        target: controller.nursePosition.value,
+                        zoom: 16,
+                      ),
+                      myLocationEnabled: true,
+                      myLocationButtonEnabled: false,
+                      markers: {
+                        Marker(
+                          markerId: const MarkerId("nurse"),
+                          position: controller.nursePosition.value,
+                          infoWindow: const InfoWindow(title: "Assigned Nurse"),
+                        ),
+                      },
+                      onMapCreated: (mapController) {
+                        controller.mapController = mapController;
+
+                        mapController.animateCamera(
+                          CameraUpdate.newLatLng(
+                            controller.nursePosition.value,
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),

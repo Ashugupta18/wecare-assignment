@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -14,7 +16,15 @@ class PatientController extends GetxController {
 
   GoogleMapController? mapController;
 
-  Stream<DocumentSnapshot>? _locationStream;
+  /// Firestore subscription
+  StreamSubscription<DocumentSnapshot>? locationSubscription;
+
+  /// Last updated text
+  final lastUpdated = "".obs;
+
+  DateTime? lastUpdateTime;
+
+  Timer? timer;
 
   @override
   void onInit() {
@@ -34,19 +44,78 @@ class PatientController extends GetxController {
   }
 
   void listenToNurseLocation(String nurseId) {
-    _locationStream = repository.getNurseLocation(nurseId);
+    // Cancel previous subscription
+    locationSubscription?.cancel();
 
-    _locationStream!.listen((DocumentSnapshot doc) {
+    locationSubscription = repository.getNurseLocation(nurseId).listen((
+      DocumentSnapshot doc,
+    ) async {
       if (!doc.exists) return;
 
       final data = doc.data() as Map<String, dynamic>;
 
+      print("========= PATIENT LOCATION =========");
+      print(data);
+
       final latitude = (data["latitude"] as num).toDouble();
       final longitude = (data["longitude"] as num).toDouble();
 
+      print("Latitude : $latitude");
+      print("Longitude: $longitude");
+
       nursePosition.value = LatLng(latitude, longitude);
 
-      mapController?.animateCamera(CameraUpdate.newLatLng(nursePosition.value));
+      // Move map camera safely
+      if (mapController != null) {
+        try {
+          await mapController!.animateCamera(
+            CameraUpdate.newLatLng(LatLng(latitude, longitude)),
+          );
+        } catch (e) {
+          print("Map animation error: $e");
+        }
+      }
+
+      // Update "Last updated"
+      final timestamp = data["updatedAt"];
+
+      if (timestamp != null && timestamp is Timestamp) {
+        lastUpdateTime = timestamp.toDate();
+
+        updateLastUpdated();
+
+        timer?.cancel();
+
+        timer = Timer.periodic(
+          const Duration(seconds: 1),
+          (_) => updateLastUpdated(),
+        );
+      }
     });
+  }
+
+  void updateLastUpdated() {
+    if (lastUpdateTime == null) return;
+
+    final diff = DateTime.now().difference(lastUpdateTime!);
+
+    if (diff.inSeconds < 60) {
+      lastUpdated.value = "${diff.inSeconds} sec ago";
+    } else if (diff.inMinutes < 60) {
+      lastUpdated.value = "${diff.inMinutes} min ago";
+    } else {
+      lastUpdated.value = "${diff.inHours} hr ago";
+    }
+  }
+
+  @override
+  void onClose() {
+    timer?.cancel();
+
+    locationSubscription?.cancel();
+
+    mapController?.dispose();
+
+    super.onClose();
   }
 }
