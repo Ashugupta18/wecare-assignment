@@ -1,6 +1,8 @@
 # WeCare – Real-Time Healthcare Coordination App
 
-A Flutter application demonstrating real-time coordination between **Doctor**, **Patient**, and **Nurse** using Firebase Firestore, Google Maps, and GetX.
+A Flutter application demonstrating real-time coordination between **Doctor**, **Patient**, and **Nurse** using Flutter, Firebase Firestore, Google Maps, GetX, and background location services.
+
+---
 
 ## Features
 
@@ -9,30 +11,51 @@ A Flutter application demonstrating real-time coordination between **Doctor**, *
 - View appointment details
 - Update appointment status
 - Assign nurse to patient
-- Real-time status updates
-
-### Patient
-- View upcoming appointment
-- Live appointment status updates
-- Track assigned nurse on Google Maps
-- Automatic appointment completion screen
+- Real-time appointment updates
 
 ### Nurse
-- Start/Stop visit
+- View assigned home visits
+- Start and end visit
+- Visit status workflow:
+  - Waiting
+  - Arrived
+  - In Progress
+  - Completed
 - Live GPS location tracking
-- Real-time location updates to Firebase
-- Visit completion flow
+- Background location tracking
+- Offline location queue with automatic synchronization
+- Background upload counter displayed when returning to foreground
+
+### Patient
+- View appointment details
+- Real-time appointment status
+- Live nurse location on Google Maps
+- "Time since last update" indicator
+- Appointment completed screen
+
+---
+
+## Additional Assignment Features
+
+- Background location tracking using Flutter Background Service
+- Offline location queue using Hive
+- Automatic synchronization when internet is restored
+- Firebase Firestore real-time updates
+- Unit tests for offline queue functionality
 
 ---
 
 ## Tech Stack
 
 - Flutter
+- Dart
 - GetX
 - Firebase Cloud Firestore
 - Google Maps Flutter
 - Geolocator
-- Dart
+- Flutter Background Service
+- Hive
+- Internet Connection Checker Plus
 
 ---
 
@@ -41,11 +64,14 @@ A Flutter application demonstrating real-time coordination between **Doctor**, *
 ```
 lib/
  ├── core/
+ │   ├── services/
+ │   ├── theme/
+ │   └── widgets/
  ├── features/
  │   ├── auth/
  │   ├── doctor/
- │   ├── patient/
- │   └── nurse/
+ │   ├── nurse/
+ │   └── patient/
  ├── models/
  ├── routes/
  └── main.dart
@@ -53,45 +79,64 @@ lib/
 
 ---
 
-## Real-Time Features
+## Real-Time Workflow
 
-- Doctor updates appointment status in real time.
-- Patient receives status updates automatically.
-- Nurse location is synced with Firestore.
-- Patient tracks the nurse live on Google Maps.
+1. Doctor assigns a nurse to the patient.
+2. Nurse receives assigned home visits.
+3. Nurse starts the visit.
+4. Background location tracking continuously uploads location.
+5. If internet is unavailable, locations are queued locally.
+6. Queued locations automatically sync when connectivity returns.
+7. Patient sees the nurse's live location and the last update time.
+8. Nurse updates visit status through:
+   - Waiting
+   - Arrived
+   - In Progress
+   - Completed
+9. Patient automatically sees the completed visit screen.
 
 ---
 
-## Screenshots
+## Testing
 
-Screenshots are available in the submission PDF.
+Run unit tests:
+
+```bash
+flutter test
+```
+
+Build Android APK:
+
+```bash
+flutter build apk --release
+```
 
 ---
 
 ## Setup
 
-1. Clone the repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/Ashugupta18/wecare-assignment.git
 ```
 
-2. Install packages
+### Install dependencies
 
 ```bash
 flutter pub get
 ```
 
-3. Configure Firebase
+### Configure Firebase
 
 - Add your own `google-services.json`
 - Configure your Firebase project
 
-4. Configure Google Maps
+### Configure Google Maps
 
-- Add your own Google Maps API Key
+- Add your Google Maps API Key
 
-5. Run the project
+### Run the project
 
 ```bash
 flutter run
